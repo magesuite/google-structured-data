@@ -7,7 +7,7 @@ namespace MageSuite\GoogleStructuredData\Provider\Data\Product\TypeResolver;
 /**
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
-class DefaultResolver implements \MageSuite\GoogleStructuredData\Provider\Data\Product\TypeResolverInterface
+class DefaultResolver implements \MageSuite\GoogleStructuredData\Provider\Data\Product\TypeResolverInterface, \MageSuite\GoogleStructuredData\Provider\Data\Product\CacheResettableInterface
 {
     public const IN_STOCK = 'InStock';
     public const OUT_OF_STOCK = 'OutOfStock';
@@ -236,5 +236,11 @@ class DefaultResolver implements \MageSuite\GoogleStructuredData\Provider\Data\P
     public function getAudienceData(\Magento\Catalog\Api\Data\ProductInterface $product, \Magento\Store\Api\Data\StoreInterface $store): array
     {
         return $this->audienceData->getData($product, (int)$store->getId());
+    }
+
+    public function resetCache(): void
+    {
+        $this->cachedOfferData = [];
+        $this->cachedProductData = [];
     }
 }

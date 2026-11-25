@@ -10,7 +10,8 @@ class IndexDataGenerator
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
         protected \MageSuite\GoogleStructuredData\Provider\Data\Product $productDataProvider,
         protected \MageSuite\GoogleStructuredData\Model\Review\BatchReviewData $batchReviewData,
-        protected \Magento\Framework\Serialize\SerializerInterface $serializer
+        protected \Magento\Framework\Serialize\SerializerInterface $serializer,
+        protected \MageSuite\GoogleStructuredData\Provider\Data\Product\TypeResolverPool $typeResolverPool
     ) {}
 
     public function generate(int $storeId, \Magento\Catalog\Model\ResourceModel\Product\Collection $products): array
@@ -48,6 +49,7 @@ class IndexDataGenerator
         }
 
         $this->batchReviewData->reset();
+        $this->typeResolverPool->resetCache();
 
         return $generatedData;
     }

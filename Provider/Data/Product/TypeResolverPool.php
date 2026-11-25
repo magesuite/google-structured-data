@@ -23,4 +23,15 @@ class TypeResolverPool
 
         return $this->defaultResolver;
     }
+
+    public function resetCache(): void
+    {
+        foreach ([$this->defaultResolver, ...array_values($this->productTypeResolvers)] as $productTypeResolver) {
+            if (!$productTypeResolver instanceof \MageSuite\GoogleStructuredData\Provider\Data\Product\CacheResettableInterface) {
+                continue;
+            }
+
+            $productTypeResolver->resetCache();
+        }
+    }
 }

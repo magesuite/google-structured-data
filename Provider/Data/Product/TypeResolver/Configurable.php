@@ -196,4 +196,10 @@ class Configurable extends DefaultResolver implements \MageSuite\GoogleStructure
 
         return $this->productSuperAttributes[$product->getId()] ?? [];
     }
+
+    public function resetCache(): void
+    {
+        parent::resetCache();
+        $this->productSuperAttributes = [];
+    }
 }
