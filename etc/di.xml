@@ -94,12 +94,10 @@
                 <item name="image" xsi:type="string">image</item>
                 <item name="name" xsi:type="string">name</item>
                 <item name="price" xsi:type="string">price</item>
-                <item name="price_type" xsi:type="string">price_type</item>
                 <item name="special_from_date" xsi:type="string">special_from_date</item>
                 <item name="special_price" xsi:type="string">special_price</item>
                 <item name="special_to_date" xsi:type="string">special_to_date</item>
                 <item name="status" xsi:type="string">status</item>
-                <item name="tax_class_id" xsi:type="string">tax_class_id</item>
                 <item name="url_key" xsi:type="string">url_key</item>
             </argument>
         </arguments>
@@ -117,15 +115,6 @@
         <arguments>
             <argument name="dimensionProvider" xsi:type="object" shared="false">
                 Magento\Store\Model\StoreDimensionProvider
-            </argument>
-        </arguments>
-    </type>
-
-    <type name="MageSuite\GoogleStructuredData\Model\Indexer\Product\IndexDataGenerator">
-        <arguments>
-            <argument name="priceCaches" xsi:type="array">
-                <item name="bundle_calculator" xsi:type="object">Magento\Bundle\Pricing\Adjustment\BundleCalculatorInterface</item>
-                <item name="bundle_options" xsi:type="object">Magento\Bundle\Pricing\Price\BundleOptions</item>
             </argument>
         </arguments>
     </type>
