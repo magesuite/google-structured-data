@@ -11,7 +11,8 @@ class IndexDataGenerator
         protected \MageSuite\GoogleStructuredData\Provider\Data\Product $productDataProvider,
         protected \MageSuite\GoogleStructuredData\Model\Review\BatchReviewData $batchReviewData,
         protected \Magento\Framework\Serialize\SerializerInterface $serializer,
-        protected \MageSuite\GoogleStructuredData\Provider\Data\Product\TypeResolverPool $typeResolverPool
+        protected \MageSuite\GoogleStructuredData\Provider\Data\Product\TypeResolverPool $typeResolverPool,
+        protected array $priceCaches = []
     ) {}
 
     public function generate(int $storeId, \Magento\Catalog\Model\ResourceModel\Product\Collection $products): array
@@ -32,6 +33,7 @@ class IndexDataGenerator
         $storeId = (int)$store->getId();
         $generatedData = [];
 
+        $this->resetPriceCaches();
         $this->batchReviewData->load($products->getColumnValues('entity_id'), $storeId);
 
         foreach ($products as $product) {
@@ -52,5 +54,12 @@ class IndexDataGenerator
         $this->typeResolverPool->resetCache();
 
         return $generatedData;
+    }
+
+    protected function resetPriceCaches(): void
+    {
+        foreach ($this->priceCaches as $priceCache) {
+            $priceCache->_resetState();
+        }
     }
 }
