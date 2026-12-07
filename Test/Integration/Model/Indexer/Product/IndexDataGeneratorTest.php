@@ -35,7 +35,47 @@ class IndexDataGeneratorTest extends \PHPUnit\Framework\TestCase
         $this->assertSame(\Magento\Store\Model\Store::ADMIN_CODE, $this->storeManager->getStore()->getCode());
     }
 
-    protected function generateIndexData(int $storeId, int $productId): array
+    #[\Magento\TestFramework\Fixture\DataFixture('MageSuite_GoogleStructuredData::Test/Integration/_files/products_simple.php')]
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Bundle\Test\Fixture\Link::class, ['sku' => 'simple', 'price' => 25, 'price_type' => 0], 'link')]
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Bundle\Test\Fixture\Option::class, ['product_links' => ['$link$']], 'option')]
+    #[\Magento\TestFramework\Fixture\DataFixture(
+        \Magento\Bundle\Test\Fixture\Product::class,
+        [
+            'sku' => 'fixed-price-bundle',
+            'price' => 5,
+            'custom_attributes' => [
+                'price_view' => '0',
+                'sku_type' => '0',
+                'price_type' => '1',
+                'weight_type' => '0',
+                'shipment_type' => '0'
+            ],
+            '_options' => ['$option$']
+        ],
+        'bundle'
+    )]
+    public function testFixedBundleUsesFixedSelectionPrices(): void
+    {
+        $productId = (int)$this->objectManager->get(\Magento\Catalog\Api\ProductRepositoryInterface::class)->get('fixed-price-bundle')->getId();
+
+        $generatedData = $this->generateIndexData((int)$this->storeManager->getDefaultStoreView()->getId(), $productId);
+        $productData = $this->serializer->unserialize($generatedData[0]['data']);
+
+        $this->assertSame('30.00', $productData['offers']['price']);
+    }
+
+    #[\Magento\TestFramework\Fixture\DataFixture('MageSuite_GoogleStructuredData::Test/Integration/_files/products_simple.php')]
+    public function testPriceCacheWithoutResetSupportDoesNotBreakGeneration(): void
+    {
+        $productId = (int)$this->objectManager->get(\Magento\Catalog\Api\ProductRepositoryInterface::class)->get('simple')->getId();
+        $priceCacheWithoutResetSupport = $this->createStub(\Magento\Bundle\Pricing\Adjustment\BundleCalculatorInterface::class);
+
+        $generatedData = $this->generateIndexData((int)$this->storeManager->getDefaultStoreView()->getId(), $productId, ['priceCaches' => [$priceCacheWithoutResetSupport]]);
+
+        $this->assertCount(1, $generatedData);
+    }
+
+    protected function generateIndexData(int $storeId, int $productId, array $generatorArguments = []): array
     {
         $dimension = $this->objectManager->create(\Magento\Framework\Indexer\Dimension::class, [
             'name' => \Magento\Store\Model\StoreDimensionProvider::DIMENSION_NAME,
@@ -46,6 +86,6 @@ class IndexDataGeneratorTest extends \PHPUnit\Framework\TestCase
             [$productId]
         );
 
-        return $this->objectManager->create(\MageSuite\GoogleStructuredData\Model\Indexer\Product\IndexDataGenerator::class)->generate($storeId, $products);
+        return $this->objectManager->create(\MageSuite\GoogleStructuredData\Model\Indexer\Product\IndexDataGenerator::class, $generatorArguments)->generate($storeId, $products);
     }
 }
