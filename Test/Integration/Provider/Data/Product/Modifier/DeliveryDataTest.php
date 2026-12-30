@@ -45,12 +45,9 @@ class DeliveryDataTest extends \PHPUnit\Framework\TestCase
 
         $configuration = $this->createMock(\MageSuite\GoogleStructuredData\Helper\Configuration::class);
         $configuration->method('getCarriers')->willReturn($carriers);
-        $configuration->method('getCountryByWebsite')->willReturn('DE');
+        $configuration->method('getDefaultCountry')->willReturn('DE');
 
-        $modifier = $this->objectManager->create(
-            \MageSuite\GoogleStructuredData\Provider\Data\Product\Modifier\DeliveryData::class,
-            ['configuration' => $configuration]
-        );
+        $modifier = $this->objectManager->create(\MageSuite\GoogleStructuredData\Provider\Data\Product\Modifier\DeliveryData::class, ['configuration' => $configuration]);
 
         $dataObject = $this->objectManager->create(\Magento\Framework\DataObject::class);
         $dataObject->setData('store', $store);

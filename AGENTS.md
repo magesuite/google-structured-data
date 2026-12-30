@@ -119,7 +119,7 @@ Renders schema.org JSON-LD (one `@graph` script before `</body>`) for the storef
 - Entry: `Provider/Data/Product/ModifiersPool.php` (`etc/di.xml`): `Modifier/DeliveryData.php` (10), `Modifier/RefreshOfferAvailability.php` (1000)
 - Config: `product_page/delivery_data/*` (is_enabled `0`, business_days, cutoff_time, handling/transit time + unit), `product_page/refresh_offer_availability` `0`
 - Logic:
-  - DeliveryData: one `OfferShippingDetails` per active carrier with a fixed `price` config whose allowed countries include the website default country; rate converted to the display currency (MGS-5890)
+  - DeliveryData: one `OfferShippingDetails` per active carrier with a fixed `price` config whose allowed countries include the store default country; rate converted to the display currency (MGS-5890)
   - RefreshOfferAvailability: overrides every Offer's `availability` from the MSI stock index by SKU, so stock changes show before the next reindex
 - Gotchas:
   - modifiers run after the index read and are not stored in the index

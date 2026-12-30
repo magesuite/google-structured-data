@@ -45,15 +45,13 @@ class DeliveryDataTest extends \PHPUnit\Framework\TestCase
     {
         $configuration = $this->createMock(\MageSuite\GoogleStructuredData\Helper\Configuration::class);
         $configuration->method('getCarriers')->willReturn($carriers);
-        $configuration->method('getCountryByWebsite')->willReturn('DE');
+        $configuration->method('getDefaultCountry')->willReturn('DE');
 
         $productConfiguration = $this->createMock(\MageSuite\GoogleStructuredData\Helper\Configuration\Product::class);
         $productConfiguration->method('isDeliveryDataEnabled')->willReturn(true);
 
         $priceCurrency = $this->createMock(\Magento\Framework\Pricing\PriceCurrencyInterface::class);
-        $priceCurrency->method('convertAndRound')->willReturnCallback(
-            static fn ($amount, $scope = null, $currency = null) => round((float)$amount * ($rates[$currency] ?? 1), 2)
-        );
+        $priceCurrency->method('convertAndRound')->willReturnCallback(static fn ($amount, $scope = null, $currency = null) => round((float)$amount * ($rates[$currency] ?? 1), 2));
 
         $serializer = $this->createMock(\Magento\Framework\Serialize\SerializerInterface::class);
         $serializer->method('serialize')->willReturnCallback(static fn ($data) => json_encode($data));
