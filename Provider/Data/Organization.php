@@ -207,7 +207,7 @@ class Organization
             return $organizationData;
         }
 
-        $country = $this->configuration->getCountryByWebsite($store->getWebsite());
+        $country = $this->configuration->getDefaultCountry($storeId);
         $returnPolicyCategory = $this->organizationConfiguration->getReturnPolicyCategory($storeId);
         $returnPolicyLink = $this->organizationConfiguration->getReturnPolicyLink($storeId);
         $returnMethod = $this->organizationConfiguration->getReturnMethod($storeId);

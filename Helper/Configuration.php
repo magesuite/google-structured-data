@@ -23,50 +23,32 @@ class Configuration
 
     public function isBreadcrumbsEnabled(): bool
     {
-        return $this->scopeConfig->isSetFlag(
-            self::XML_PATH_BREADCRUMB_ENABLED,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_BREADCRUMB_ENABLED, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 
     public function isBreadcrumbHomepageIncluded(): bool
     {
-        return $this->scopeConfig->isSetFlag(
-            self::XML_PATH_BREADCRUMB_INCLUDE_HOMEPAGE,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_BREADCRUMB_INCLUDE_HOMEPAGE, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 
     public function getWebsiteName(): ?string
     {
-        return $this->scopeConfig->getValue(
-            self::XML_PATH_WEBSITE_NAME,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        return $this->scopeConfig->getValue(self::XML_PATH_WEBSITE_NAME, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 
     public function isWebsiteEnabled(): bool
     {
-        return $this->scopeConfig->isSetFlag(
-            self::XML_PATH_WEBSITE_ENABLED,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_WEBSITE_ENABLED, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 
     public function isSearchBoxEnabled(): bool
     {
-        return $this->scopeConfig->isSetFlag(
-            self::XML_PATH_SEARCH_BOX_ENABLED,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_SEARCH_BOX_ENABLED, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 
     public function isIdUseRootDomain(): bool
     {
-        return $this->scopeConfig->isSetFlag(
-            self::XML_PATH_ID_USE_ROOT_DOMAIN,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_ID_USE_ROOT_DOMAIN, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
     }
 
     public function getEntityIdBase(): string
@@ -97,17 +79,14 @@ class Configuration
 
     public function getLocale(): string
     {
-        $locale = (string)$this->scopeConfig->getValue(
-            self::LOCALE_CODE_PATH,
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
-        );
+        $locale = (string)$this->scopeConfig->getValue(self::LOCALE_CODE_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
 
         return str_replace('_', '-', $locale);
     }
 
-    public function getCountryByWebsite(\Magento\Store\Api\Data\WebsiteInterface $website): string
+    public function getDefaultCountry(int $storeId): string
     {
-        return (string)$this->scopeConfig->getValue(self::COUNTRY_CODE_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_WEBSITES, $website);
+        return (string)$this->scopeConfig->getValue(self::COUNTRY_CODE_PATH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
     }
 
     public function getTimezone(?\Magento\Store\Api\Data\WebsiteInterface $website = null): string
@@ -117,10 +96,6 @@ class Configuration
 
     public function getCarriers(\Magento\Store\Api\Data\StoreInterface $store): array
     {
-        return $this->scopeConfig->getValue(
-            'carriers',
-            \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
-            $store
-        ) ?: [];
+        return $this->scopeConfig->getValue('carriers', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $store) ?: [];
     }
 }

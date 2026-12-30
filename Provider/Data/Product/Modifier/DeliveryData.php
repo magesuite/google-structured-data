@@ -98,18 +98,14 @@ class DeliveryData implements \MageSuite\GoogleStructuredData\Provider\Data\Prod
 
         $shippingDestination = [
             '@type' => 'DefinedRegion',
-            'addressCountry' => $this->configuration->getCountryByWebsite($store->getWebsite()),
+            'addressCountry' => $this->configuration->getDefaultCountry((int)$store->getId()),
         ];
 
         $data = [];
         foreach ($availableCarriers as $carrier) {
             $shippingRateData = [
                 '@type' => 'MonetaryAmount',
-                'value' => (float)$this->priceCurrency->convertAndRound(
-                    (float)$carrier['price'],
-                    $store,
-                    $dataObject->getCurrencyCode()
-                ),
+                'value' => (float)$this->priceCurrency->convertAndRound((float)$carrier['price'], $store, $dataObject->getCurrencyCode()),
                 'currency' => $dataObject->getCurrencyCode(),
             ];
             $offerShippingDetails = [
@@ -164,7 +160,7 @@ class DeliveryData implements \MageSuite\GoogleStructuredData\Provider\Data\Prod
     {
         $allowSpecificCountries = $this->arrayManager->get('sallowspecific', $carrier);
         if ((bool)$allowSpecificCountries) {
-            if ($this->isShippingMethodAvailableForWebsite($carrier, $store)) {
+            if ($this->isShippingMethodAvailableForStore($carrier, $store)) {
                 return true;
             }
 
@@ -174,15 +170,15 @@ class DeliveryData implements \MageSuite\GoogleStructuredData\Provider\Data\Prod
         return true;
     }
 
-    public function isShippingMethodAvailableForWebsite(array $carrier, \Magento\Store\Api\Data\StoreInterface $store): bool
+    public function isShippingMethodAvailableForStore(array $carrier, \Magento\Store\Api\Data\StoreInterface $store): bool
     {
-        $websiteCountry = $this->configuration->getCountryByWebsite($store->getWebsite());
-        if (!$websiteCountry) {
+        $defaultCountry = $this->configuration->getDefaultCountry((int)$store->getId());
+        if (!$defaultCountry) {
             return false;
         }
 
         $specificCountries = $this->getSpecificCountries($carrier);
-        if (in_array($websiteCountry, $specificCountries)) {
+        if (in_array($defaultCountry, $specificCountries)) {
             return true;
         }
 
